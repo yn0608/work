@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:800px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#fff;padding:26px 28px;color:#1D2129}
+h1{font-size:21px;font-weight:700}
+.sub{font-size:12.5px;color:#86909C;margin-top:6px}
+.flow{margin-top:16px;display:flex;flex-direction:column;align-items:center}
+.box{width:640px;border-radius:10px;padding:10px 14px;font-size:14px;line-height:19px;border:1px solid #D9E2F5;background:#fff;display:flex;align-items:flex-start}
+.box .num{width:20px;height:20px;border-radius:10px;background:#E8EFFF;color:#3B6EF6;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-right:10px;flex:none;margin-top:2px}
+.box .t b{font-size:14px}
+.box .t small{display:block;font-size:12px;color:#86909C;margin-top:3px;line-height:16px}
+.proc{background:#F4F8FF;border-color:#C9D9F8}
+.store{background:#F3FBF6;border-color:#BFE7CE}
+.dia{width:640px;border-radius:10px;padding:9px 14px;background:#FFF7F2;border:1px solid #FFD5BE;font-size:14px;font-weight:600;color:#C05621;display:flex;align-items:center}
+.dia .num{background:#FFE7D6;color:#C05621;width:20px;height:20px;border-radius:10px;font-size:11px;display:flex;align-items:center;justify-content:center;margin-right:10px;flex:none}
+.conn{width:2px;height:14px;background:#C9D3E5}
+.branch{width:640px;font-size:12px;color:#86909C;background:#FCFCFD;border:1px dashed #DDE3EC;border-radius:8px;padding:6px 12px;margin-top:6px}
+.branch b{color:#C05621}
+.term{width:220px;border-radius:20px;padding:8px;text-align:center;font-weight:700;font-size:14px}
+.start{background:#3B6EF6;color:#fff}
+.end{background:#2F3A4F;color:#fff}
+</style></head>
+<body>
+  <h1>模块业务流程图 —— 一次抉择的完整处理链路</h1>
+  <div class="sub">对应实现：GamePage.onChoose() → GameEngine → SaveManager → 下一节点 / 结局结算</div>
+  <div class="flow">
+    <div class="term start">开始 / 冷启动</div>
+    <div class="conn"></div>
+    <div class="box"><div class="num">1</div><div class="t"><b>读取存档 SaveManager.load()</b><small>preferences 取 save_data → JSON.parse → validate 结构校验；无存档或校验失败则回退 createInitialState()</small></div></div>
+    <div class="conn"></div>
+    <div class="box"><div class="num">2</div><div class="t"><b>渲染节点 loadNode(nodeId)</b><small>StoryData.findNode() 取章节、标题、正文与选项列表</small></div></div>
+    <div class="branch">异常分支：nodeId 不存在 → Toast"剧情数据缺失，已回到第一章"，回退到 n1_classroom</div>
+    <div class="conn"></div>
+    <div class="box"><div class="num">3</div><div class="t"><b>用户点击选项 ChoiceCard.onSelect()</b><small>子组件通过回调把 Choice 对象上抛给 GamePage，组件本身不持有业务状态</small></div></div>
+    <div class="conn"></div>
+    <div class="dia"><div class="num">4</div><div>条件判定 isChoiceEnabled(state, choice)</div></div>
+    <div class="branch">否 → <b>Toast 提示"社交值需 ≥ 50"</b>，状态不变，停留当前节点</div>
+    <div class="conn"></div>
+    <div class="box proc"><div class="num">5</div><div class="t"><b>结算数值 applyChoice(state, choice)</b><small>三项属性分别叠加 effect → clampStat 裁剪到 0~100 → history 入栈 → 返回新 PlayerState（不修改入参）</small></div></div>
+    <div class="conn"></div>
+    <div class="box store"><div class="num">6</div><div class="t"><b>持久化 SaveManager.save(saveData)</b><small>store.put + store.flush；失败则 Toast"存档写入失败"并打 hilog</small></div></div>
+    <div class="conn"></div>
+    <div class="box"><div class="num">7</div><div class="t"><b>展示反馈条</b><small>显示 choice.result 与本次属性增减，属性条同步动画刷新</small></div></div>
+    <div class="conn"></div>
+    <div class="dia"><div class="num">8</div><div>nodeId 是否为 END？</div></div>
+    <div class="branch">否 → 回到步骤 2 载入下一节点；是 → 进入结局结算</div>
+    <div class="conn"></div>
+    <div class="box proc"><div class="num">9</div><div class="t"><b>结局结算 judgeEnding(state)</b><small>按 5 条规则优先级匹配学业 / 心情 / 社交阈值，得到 Ending</small></div></div>
+    <div class="conn"></div>
+    <div class="box store"><div class="num">10</div><div class="t"><b>图鉴解锁 + 通关计数</b><small>unlocked 去重追加 endingId，rounds + 1，回写 preferences</small></div></div>
+    <div class="conn"></div>
+    <div class="term end">结局页展示 → 结束 / 再来一次</div>
+  </div>
+</body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1400px;height:700px;font-family:"Microsoft YaHei",sans-serif;background:#FBFCFE;padding:30px 36px;color:#1D2129}
+h1{font-size:22px;font-weight:700}
+.sub{font-size:12px;color:#86909C;margin-top:7px}
+.wrap{display:flex;gap:26px;margin-top:22px}
+.card{background:#fff;border:1px solid #E6EAF2;border-radius:14px;padding:18px}
+.card h2{font-size:14px;margin-bottom:10px}
+pre{font-family:Consolas,monospace;font-size:12px;line-height:20px;color:#3B4A63;background:#F7F9FC;border-radius:10px;padding:14px;white-space:pre-wrap}
+.tag{display:inline-block;font-size:11px;color:#27AE60;background:#EAF7EF;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#86909C;font-size:12px;line-height:18px;width:90px}
+.arrow .big{font-size:26px;color:#B7C0D4}
+.phone{width:186px;border-radius:18px;box-shadow:0 10px 26px rgba(59,110,246,.16)}
+.ok{font-size:12px;color:#5B6478;line-height:21px;margin-top:10px}
+.ok b{color:#3B6EF6}
+</style></head>
+<body>
+  <h1>数据持久化验证：杀进程 → 冷启动 → 进度完整恢复</h1>
+  <div class="sub">验证环境：DevEco Studio Previewer / API 12 · 存储介质：preferences（qingchun_store）</div>
+  <div class="wrap">
+    <div class="card" style="width:620px">
+      <div class="tag">写入成功</div>
+      <h2>preferences 实际存储内容（键：save_data）</h2>
+      <pre>{
+  "state": {
+    "study": 74,
+    "mood": 66,
+    "social": 48,
+    "nodeId": "n9_junior",
+    "step": 8,
+    "history": [
+      { "nodeTitle": "这道题你会吗", "choiceText": "讲完题，顺便约一杯咖啡",
+        "effectText": "学业 -2  心情 +10  社交 +14" }
+    ]
+  },
+  "unlocked": ["e_baoyan", "e_offer"],
+  "rounds": 3
+}</pre>
+      <div class="ok">每次点击选项后立即执行 <b>put + flush</b>，异常时 Toast 提示"存档写入失败"，不会静默丢档。</div>
+    </div>
+    <div class="arrow"><div class="big">▶</div>杀进程<br>重新启动</div>
+    <div class="card">
+      <div class="tag">读取成功</div>
+      <h2>重启后的首页</h2>
+      <img class="phone" src="01-home.png">
+      <div class="ok">按钮变为 <b>「继续我的四年」</b>，副标题 <b>第 8 次抉择之后</b>，结局收集 <b>2/5</b>、通关 <b>3</b> 次，与存档完全一致；点进去仍在「第五章 · 大三下」（8/14）。</div>
+    </div>
+  </div>
+</body></html>

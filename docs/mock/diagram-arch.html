@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;height:900px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#FBFCFE;padding:34px 40px;color:#1D2129}
+h1{font-size:26px;font-weight:700;letter-spacing:1px}
+.sub{font-size:13px;color:#86909C;margin-top:8px}
+.layer{display:flex;align-items:stretch;margin-top:20px;border-radius:16px;overflow:hidden;border:1px solid #E6EAF2;background:#fff}
+.lab{width:132px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;font-size:15px;font-weight:600;line-height:22px}
+.lab span{font-size:11px;font-weight:400;opacity:.85;margin-top:4px}
+.l1 .lab{background:#3B6EF6}.l2 .lab{background:#5B7FE8}.l3 .lab{background:#7C6CF0}.l4 .lab{background:#27AE60}
+.mods{display:flex;gap:12px;padding:16px;flex:1}
+.mod{flex:1;border:1px solid #E9EDF5;border-radius:12px;padding:12px 14px;background:#FAFBFF}
+.mod b{font-size:14px}
+.mod p{font-size:11px;color:#86909C;line-height:17px;margin-top:6px}
+.mod code{font-size:10px;color:#3B6EF6;background:#EEF3FF;padding:1px 5px;border-radius:4px}
+.arrow{text-align:center;color:#B7C0D4;font-size:16px;line-height:22px}
+.legend{margin-top:18px;display:flex;gap:26px;font-size:12px;color:#5B6478}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.flowline{margin-top:14px;background:#fff;border:1px dashed #C9D6F5;border-radius:14px;padding:14px 18px;font-size:12.5px;color:#4E5969;line-height:24px}
+.flowline b{color:#3B6EF6}
+</style></head>
+<body>
+  <h1>青春抉择 · 系统整体架构</h1>
+  <div class="sub">HarmonyOS Stage 模型 · ArkTS / ArkUI 单 HAP 工程 · 本项目为独立完成，下图全部模块均由本人实现</div>
+
+  <div class="layer l1">
+    <div class="lab">表现层<span>ArkUI 页面</span></div>
+    <div class="mods">
+      <div class="mod"><b>首页 Index</b><p>入口、存档状态、结局进度<br><code>pages/Index.ets</code></p></div>
+      <div class="mod"><b>剧情抉择页 GamePage</b><p>节点渲染、选项点击、反馈条<br><code>pages/GamePage.ets</code></p></div>
+      <div class="mod"><b>结局页 EndingPage</b><p>结局结算、属性总览、轨迹<br><code>pages/EndingPage.ets</code></p></div>
+      <div class="mod"><b>结局图鉴 CollectionPage</b><p>已解锁结局展示<br><code>pages/CollectionPage.ets</code></p></div>
+      <div class="mod"><b>自定义组件</b><p>StatBar 状态条 / ChoiceCard 选项卡<br><code>view/*.ets</code></p></div>
+    </div>
+  </div>
+  <div class="arrow">▼ &nbsp; 调用纯函数接口，props 单向传参，回调上抛事件</div>
+
+  <div class="layer l2">
+    <div class="lab">业务层<span>抉择引擎</span></div>
+    <div class="mods">
+      <div class="mod"><b>数值结算 applyChoice()</b><p>属性叠加、0~100 裁剪、历史入栈<br><code>model/GameEngine.ets</code></p></div>
+      <div class="mod"><b>条件判定 isChoiceEnabled()</b><p>社交值 ≥ 50 等前置锁<br><code>model/GameEngine.ets</code></p></div>
+      <div class="mod"><b>结局结算 judgeEnding()</b><p>5 条规则按优先级匹配<br><code>model/GameEngine.ets</code></p></div>
+      <div class="mod"><b>评分与格式化</b><p>totalScore() / formatEffect()<br><code>model/GameEngine.ets</code></p></div>
+    </div>
+  </div>
+  <div class="arrow">▼ &nbsp; 读写数据对象</div>
+
+  <div class="layer l3">
+    <div class="lab">数据层<span>剧情与存档</span></div>
+    <div class="mods">
+      <div class="mod"><b>剧情仓库</b><p>15 个 StoryNode、38 个 Choice 配置化数组<br><code>model/StoryData.ets</code></p></div>
+      <div class="mod"><b>数据模型</b><p>PlayerState / Choice / Ending / SaveData<br><code>model/GameTypes.ets</code></p></div>
+      <div class="mod"><b>存档管理</b><p>SaveManager 读写 + 结构校验<br><code>model/SaveManager.ets</code></p></div>
+      <div class="mod"><b>主题常量</b><p>配色与字号统一管理<br><code>common/Theme.ets</code></p></div>
+    </div>
+  </div>
+  <div class="arrow">▼ &nbsp; 依赖系统能力</div>
+
+  <div class="layer l4">
+    <div class="lab">系统能力<span>HarmonyOS SDK</span></div>
+    <div class="mods">
+      <div class="mod"><b>Ability Kit</b><p>UIAbility 生命周期、启动页<br><code>entryability/EntryAbility.ets</code></p></div>
+      <div class="mod"><b>ArkData · preferences</b><p>键值型持久化，JSON 存档落盘<br><code>@kit.ArkData</code></p></div>
+      <div class="mod"><b>ArkUI 路由</b><p>router.pushUrl / replaceUrl / back</p></div>
+      <div class="mod"><b>ArkUI 状态管理</b><p>@State / @Prop / AppStorage</p></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:#3B6EF6"></span>本人负责：表现层 4 个页面 + 2 个自定义组件</span>
+    <span><span class="dot" style="background:#5B7FE8"></span>本人负责：抉择引擎 4 个核心函数</span>
+    <span><span class="dot" style="background:#7C6CF0"></span>本人负责：剧情数据与存档模块</span>
+  </div>
+
+  <div class="flowline">
+    <b>数据流向：</b>用户点击选项 → <b>GamePage</b> 调 <b>applyChoice()</b> 得到新 PlayerState → <b>SaveManager.save()</b> 写入 preferences → 底部反馈条展示 result → 点击"继续"按 <b>nodeId</b> 载入下一节点 →
+    到达 <b>END</b> 时调 <b>judgeEnding()</b> 得到结局 id → <b>EndingPage</b> 展示并回写图鉴 → 下次冷启动由 <b>Index.aboutToAppear()</b> 读档恢复进度。
+  </div>
+</body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1100px;height:350px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#fff;padding:30px 36px;color:#1D2129}
+h1{font-size:22px;font-weight:700}
+.sub{font-size:12px;color:#86909C;margin-top:7px}
+.rows{margin-top:24px}
+.r{display:flex;align-items:center;margin-bottom:16px}
+.name{width:190px;font-size:13px;color:#4E5969}
+.bar{height:26px;border-radius:6px;position:relative}
+.val{font-size:12px;color:#1D2129;margin-left:12px;font-weight:600}
+.pct{font-size:11px;color:#86909C;margin-left:8px}
+.note{margin-top:8px;font-size:11.5px;color:#86909C;line-height:20px;border-top:1px dashed #E6EAF2;padding-top:10px}
+</style></head>
+<body>
+  <h1>结局分布验证：穷举 100 098 条抉择路径的结算结果</h1>
+  <div class="sub">用同一份 GameEngine 源码在 Node 环境枚举全部路径（含前置条件过滤），验证规则分层是否合理</div>
+  <div class="rows">
+    <div class="r"><div class="name">A · 大厂实习转正</div><div class="bar" style="width:598px;background:linear-gradient(90deg,#F2994A,#FFB37A)"></div><div class="val">39 870</div><div class="pct">39.8%</div></div>
+    <div class="r"><div class="name">S · 保研上岸</div><div class="bar" style="width:584px;background:linear-gradient(90deg,#3B6EF6,#7C9BFF)"></div><div class="val">38 929</div><div class="pct">38.9%</div></div>
+    <div class="r"><div class="name">C · 遗憾：没交的报名表</div><div class="bar" style="width:211px;background:linear-gradient(90deg,#828282,#A9AEB6)"></div><div class="val">14 060</div><div class="pct">14.0%</div></div>
+    <div class="r"><div class="name">A · 稳稳的普通结局</div><div class="bar" style="width:60px;background:linear-gradient(90deg,#27AE60,#6BD79B)"></div><div class="val">3 969</div><div class="pct">4.0%</div></div>
+    <div class="r"><div class="name">B · 得到了结果，弄丢了自己</div><div class="bar" style="width:49px;background:linear-gradient(90deg,#9B51E0,#C08BEF)"></div><div class="val">3 270</div><div class="pct">3.3%</div></div>
+  </div>
+  <div class="note">
+    说明：路径数为所有"可执行选项"的笛卡尔积（前置条件不满足的选项不计入），口径为引擎实际返回值而非预设文案。<br>
+    保研、实习两条主线合计约 79%，遗憾结局集中在"连续低学业 + 低社交"的组合，B 类（透支型）只在前半程猛冲、后半程心情崩盘的路径上出现，与设计预期一致。
+  </div>
+</body></html>
