@@ -1,0 +1,14 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "qingchunjue",
+  "version": "1.0.0",
+  "description": "青春抉择 —— 大学生活抉择模拟（HarmonyOS ArkTS 期末大作业）",
+  "main": "",
+  "author": "杨诺",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19",
+    "@ohos/hamock": "1.0.0"
+  }
+}
